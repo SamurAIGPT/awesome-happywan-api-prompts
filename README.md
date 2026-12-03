@@ -1,6 +1,6 @@
 # Awesome HappyWan API Prompts
 
-An original prompt library and practical API notes for HappyWan / Happy-Wan video workflows on MuAPI.
+An original prompt library and practical API notes for HappyWan 1.0 / Happy-Wan 1.0 API video workflows on MuAPI.
 
 > **API status checked 2026-12-02:** MuAPI's [HappyWan page](https://muapi.ai/happywan) lists text-to-video, image-to-video, and reference-to-video routes and describes clips up to 45 seconds and up to 50 references. The MuAPI source snapshot reviewed for this guide has no `happywan-*` request schemas in `server/data/schema_data.json` or `server/data/model_metadata.json`. Treat the route names and limits as product-page claims; confirm the exact request contract, availability, and pricing in the live API reference or your account before calling them. This repository does not claim that its HappyWan examples have been executed.
 
@@ -243,3 +243,5 @@ Contributions are welcome. Submit original prompts or API details with a direct 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+<sub>Keywords: HappyWan 1.0 API, Happy-Wan 1.0 API, Happy Wan 1.0 API, HappyWan 1.0, Happy-Wan 1.0, HappyWan API, Happy-Wan API.</sub>
