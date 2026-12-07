@@ -2,7 +2,7 @@
 
 An original prompt library and practical API notes for HappyWan 1.0 / Happy-Wan 1.0 API video workflows on MuAPI.
 
-> **API status checked 2026-12-02:** MuAPI's [HappyWan page](https://muapi.ai/happywan) lists text-to-video, image-to-video, and reference-to-video routes and describes clips up to 45 seconds and up to 50 references. The MuAPI source snapshot reviewed for this guide has no `happywan-*` request schemas in `server/data/schema_data.json` or `server/data/model_metadata.json`. Treat the route names and limits as product-page claims; confirm the exact request contract, availability, and pricing in the live API reference or your account before calling them. This repository does not claim that its HappyWan examples have been executed.
+> **API status updated 2026-12-07:** MuAPI now serves 15 dedicated HappyWan endpoints: `happywan-*` (standard), `happywan-prime-*` and `happywan-spicy-*`, each in five modes (text-to-video, image-to-video, reference-to-video, video-edit, extend). Clips run 2-45 seconds at 480p-1080p; reference-to-video takes up to 10 images, 5 videos and 5 audio files. See the [HappyWan page](https://muapi.ai/happywan), the [HappyWan Spicy page](https://muapi.ai/happywan-spicy) and the [Python client](https://github.com/Anil-matcha/HappyWan-API) for exact request fields.
 
 HappyWan is MuAPI's label for a set of video workflows presented alongside Wan 3.0 and HappyHorse 1.1. This guide does not make claims about the underlying model architecture. For request examples that can be checked against current schemas, see the Wan 3.0 and HappyHorse 1.1 sections below.
 
@@ -158,21 +158,21 @@ Use the model's documented reference fields for media. Keep the prompt focused o
 
 ## HappyWan route status
 
-MuAPI's [HappyWan product page](https://muapi.ai/happywan) currently lists these route names:
+| Workflow | Standard route | Prime route | Spicy route |
+| --- | --- | --- | --- |
+| Text to video | `happywan-text-to-video` | `happywan-prime-text-to-video` | `happywan-spicy-text-to-video` |
+| Image to video | `happywan-image-to-video` | `happywan-prime-image-to-video` | `happywan-spicy-image-to-video` |
+| Reference to video | `happywan-reference-to-video` | `happywan-prime-reference-to-video` | `happywan-spicy-reference-to-video` |
+| Video edit | `happywan-video-edit` | `happywan-prime-video-edit` | `happywan-spicy-video-edit` |
+| Extend | `happywan-extend` | `happywan-prime-extend` | `happywan-spicy-extend` |
 
-| Workflow | Route listed on the product page | Schema in the MuAPI source snapshot reviewed for this guide |
-| --- | --- | --- |
-| Text to video | `happywan-text-to-video` | Not available |
-| Image to video | `happywan-image-to-video` | Not available |
-| Reference to video | `happywan-reference-to-video` | Not available |
+All three tiers share one request shape: `prompt`, `resolution` (`480p`/`720p`/`1080p`), `aspect_ratio`, `duration` (2-45 seconds, or `-1` to let the model choose), `audio`, plus `image_url` / `last_image` (image-to-video), `images_list` / `videos_list` / `audios_list` (reference-to-video), or `video_url` (edit and extend). Billing is per second: standard $0.05 / $0.10 / $0.20, Prime $0.075 / $0.15 / $0.30, Spicy $0.0575 / $0.115 / $0.23 at 480p / 720p / 1080p. Edit, extend and video references also bill the input-video seconds. Confirm current rates in the API reference before building against them.
 
-The same page claims support for clips up to 45 seconds and up to 50 references. Verify those limits, request fields, accepted values, and pricing in the current API reference before building against them. Do not assume that Wan or HappyHorse field names map one-to-one to HappyWan.
-
-MuAPI's general API pattern uses an `x-api-key` header and asynchronous submit-and-poll jobs. The exact HappyWan request body and result fields must come from its current model schema. Do not copy the sibling examples below and only swap the route name.
+MuAPI uses an `x-api-key` header and asynchronous submit-and-poll jobs. Spicy is a separate model tier, not a moderation bypass; output must comply with MuAPI's terms.
 
 ## Runnable sibling API examples
 
-These examples use Wan 3.0 and HappyHorse 1.1 routes that are present in the checked-in MuAPI model schema. They are useful for prompt prototyping while HappyWan-specific fields are being confirmed. They do **not** prove that a `happywan-*` route accepts the same inputs.
+These examples use Wan 3.0 and HappyHorse 1.1 routes. Their field names differ from the `happywan-*` routes above, so do not copy them and only swap the route name.
 
 ### Wan 3.0 text to video
 
