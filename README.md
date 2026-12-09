@@ -6,6 +6,11 @@ An original prompt library and practical API notes for HappyWan 1.0 / Happy-Wan 
 
 HappyWan is MuAPI's label for a set of video workflows presented alongside Wan 3.0 and HappyHorse 1.1. This guide does not make claims about the underlying model architecture. For request examples that can be checked against current schemas, see the Wan 3.0 and HappyHorse 1.1 sections below.
 
+## Starter examples
+
+- [Vercel-compatible HappyWan starter](examples/happywan-starter/README.md)
+- [BuildShip submit and poll workflows](examples/happywan-starter/BUILDSHIP.md)
+
 ## Contents
 
 - [Prompting framework](#prompting-framework)

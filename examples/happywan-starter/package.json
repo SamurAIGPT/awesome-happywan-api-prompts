@@ -1,0 +1,7 @@
+{
+  "name": "muapi-happywan-starter",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "test": "node --test", "start": "node local.mjs" }
+}
