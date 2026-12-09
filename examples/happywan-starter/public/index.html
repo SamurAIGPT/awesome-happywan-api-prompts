@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>HappyWan video starter</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <a class="source" href="https://muapi.ai/happywan">MuAPI / HappyWan</a>
+    <h1>HappyWan video starter</h1>
+    <p>Turn a text prompt into a video. In mock mode, the app previews the job flow without generating a clip.</p>
+    <form id="job">
+      <label for="prompt">Video prompt</label>
+      <textarea id="prompt" name="prompt" rows="4" maxlength="2000" required>Condensation beads on greenhouse glass at sunrise. Start close on a droplet, then ease back to reveal the tomato plants.</textarea>
+      <div class="options">
+        <label>Seconds <input type="number" name="duration" value="5" min="2" max="45" required></label>
+        <label>Resolution
+          <select name="resolution"><option>480p</option><option selected>720p</option><option>1080p</option></select>
+        </label>
+        <label class="audio"><input type="checkbox" name="audio" checked> Generate with audio</label>
+      </div>
+      <label>Starter access token <input name="token" type="password" autocomplete="off" placeholder="Required in live mode"></label>
+      <button type="submit">Submit video job</button>
+    </form>
+    <p id="status" role="status">Ready to submit.</p>
+    <button id="resume" type="button" hidden>Check again</button>
+    <video id="video" controls playsinline hidden></video>
+  </main>
+</body>
+</html>
