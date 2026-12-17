@@ -168,6 +168,22 @@ Use the model's documented reference fields for media. Keep the prompt focused o
 
 All three tiers share one request shape: `prompt`, `resolution` (`480p`/`720p`/`1080p`), `aspect_ratio`, `duration` (2-45 seconds, or `-1` to let the model choose), `audio`, plus `image_url` / `last_image` (image-to-video), `images_list` / `videos_list` / `audios_list` (reference-to-video), or `video_url` (edit and extend). Billing is per second: standard $0.05 / $0.10 / $0.20, Prime $0.075 / $0.15 / $0.30, Spicy $0.0575 / $0.115 / $0.23 at 480p / 720p / 1080p. Edit, extend and video references also bill the input-video seconds. Confirm current rates in the API reference before building against them.
 
+### HappyWan Prime 4K: SDR and HDR prompts
+
+HappyWan Prime (and HappyWan Prime Spicy) now render **4K** in **SDR** or **HDR**. Send `"resolution": "4K"` to a `happywan-prime-*` route and add `"dynamic_range": "hdr"` for HDR (default `"sdr"`; HDR is 4K only and returns a 10-bit H.265 MP4). At 4K, text-to-video and reference-to-video also accept the `UHD` (3840x2160) and `DCI` (4096x2160) `aspect_ratio` values; image-to-video should stay on `adaptive`. 4K is $0.55 / second in SDR and $0.633 / second in HDR on Prime ($0.6325 / $0.728 on Prime Spicy). Standard and Spicy stay at 480p-1080p.
+
+```json
+{"prompt": "A glass skyscraper at sunset, sun flare on the windows, deep shadows in the street below", "resolution": "4K", "dynamic_range": "hdr", "aspect_ratio": "UHD", "duration": 5}
+```
+
+HDR rewards scenes with a wide brightness range, so write the light into the prompt:
+
+- **Specular highlights:** “A chrome motorbike on wet asphalt at night, sharp highlights on the tank and mirrors, deep blacks around it, slow push-in.”
+- **Sun and shadow:** “A narrow alley at golden hour, bright sun streaking between buildings, rich detail in the shaded doorways, handheld walk-through.”
+- **Neon and dark:** “A rainy neon street, saturated signs reflecting in puddles against a dark brick wall, slow dolly forward.”
+- **Fine texture (works in SDR too):** “Macro shot of a weathered leather jacket, visible stitching and grain, soft window light, shallow depth of field.”
+
+
 MuAPI uses an `x-api-key` header and asynchronous submit-and-poll jobs. Spicy is a separate model tier, not a moderation bypass; output must comply with MuAPI's terms.
 
 ## Runnable sibling API examples
